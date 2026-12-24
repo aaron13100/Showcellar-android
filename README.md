@@ -1,97 +1,48 @@
-<h1 align="center">Jellyfin for Android</h1>
-<h3 align="center">Part of the <a href="https://jellyfin.org">Jellyfin Project</a></h3>
+# Showcellar for Android
 
----
+Showcellar for Android plays the movies and shows on your own [Showcellar](https://aaron13100.github.io/Showcellar/) media server on an Android phone or tablet.
 
-<p align="center">
-<img alt="Logo Banner" src="https://raw.githubusercontent.com/jellyfin/jellyfin-ux/master/branding/SVG/banner-logo-solid.svg?sanitize=true"/>
-<br/>
-<br/>
-<a href="https://github.com/jellyfin/jellyfin-android">
-<img alt="GPL 2.0 License" src="https://img.shields.io/github/license/jellyfin/jellyfin-android.svg"/>
-</a>
-<a href="https://github.com/jellyfin/jellyfin-android/releases">
-<img alt="Current Release" src="https://img.shields.io/github/release/jellyfin/jellyfin-android.svg"/>
-</a>
-<a href="https://translate.jellyfin.org/projects/jellyfin-android/jellyfin-android/">
-<img alt="Translation Status" src="https://translate.jellyfin.org/widgets/jellyfin-android/-/jellyfin-android/svg-badge.svg"/>
-</a>
-<br/>
-<a href="https://opencollective.com/jellyfin">
-<img alt="Donate" src="https://img.shields.io/opencollective/all/jellyfin.svg?label=backers"/>
-</a>
-<a href="https://features.jellyfin.org">
-<img alt="Feature Requests" src="https://img.shields.io/badge/fider-vote%20on%20features-success.svg"/>
-</a>
-<a href="https://matrix.to/#/+jellyfin:matrix.org">
-<img alt="Chat on Matrix" src="https://img.shields.io/matrix/jellyfin:matrix.org.svg?logo=matrix"/>
-</a>
-<a href="https://www.reddit.com/r/jellyfin/">
-<img alt="Join our Subreddit" src="https://img.shields.io/badge/reddit-r%2Fjellyfin-%23FF5700.svg"/>
-</a>
-<br/>
-<a href="https://play.google.com/store/apps/details?id=org.jellyfin.mobile">
-<img width="153" src="https://jellyfin.org/images/store-icons/google-play.png" alt="Jellyfin on Google Play"/>
-</a>
-<a href="https://www.amazon.com/gp/aw/d/B081RFTTQ9">
-<img width="153" src="https://jellyfin.org/images/store-icons/amazon.png" alt="Jellyfin on Amazon Appstore"/>
-</a>
-<a href="https://f-droid.org/en/packages/org.jellyfin.mobile/">
-<img width="153" src="https://jellyfin.org/images/store-icons/fdroid.png" alt="Jellyfin on F-Droid"/>
-</a>
-<br/>
-<a href="https://repo.jellyfin.org/releases/client/android/">Download archive</a>
-</p>
+It is an independent fork of [Jellyfin for Android](https://github.com/jellyfin/jellyfin-android). It is not affiliated with, endorsed by, or supported by the Jellyfin project.
 
-Jellyfin Mobile is an Android app that connects to Jellyfin instances and integrates with the [official web client](https://github.com/jellyfin/jellyfin-web).
-We welcome all contributions and pull requests! If you have a larger feature in mind please open an issue so we can discuss the implementation before you start.
-Even though the client is only a web wrapper there are still lots of improvements and bug fixes that can be accomplished with Android and Kotlin knowledge.
+## What it does
 
-Most of the translations can be found in the [web client](https://translate.jellyfin.org/projects/jellyfin/jellyfin-web) since it's the base for the Android client as well. Translations for the app can also be improved very easily from our [Weblate](https://translate.jellyfin.org/projects/jellyfin-android/jellyfin-android) instance. Look through the following graphic to see if your native language could use some work!
+- **Browse and play your library.** The app opens your server's web client, so you see the same library and watch progress as in a browser.
+- **Choose the video player.** Use the web player, the app's integrated player, or an external app such as VLC or mpv.
+- **Download movies and episodes to watch offline.** This works for MP4 files with H.264 video and AAC audio. The app marks other formats as not available offline.
 
-<a href="https://translate.jellyfin.org/engage/jellyfin-android/">
-<img alt="Detailed Translation Status" src="https://translate.jellyfin.org/widgets/jellyfin-android/-/jellyfin-android/multi-auto.svg"/>
-</a>
+The app contains no movies or shows. You add your own to the server.
 
-This client was rewritten from scratch with a fresh git history in July to August 2020, and replaces the old Cordova-based client,
-which can still be found [in the archives](https://github.com/jellyfin-archive/jellyfin-android-original).
+## Connect to your server
 
-## Build Process
+1. Start your Showcellar server and connect the Android device to the same network.
+2. Open the app. Enter the server's address, such as `http://server-address:8096`, and tap **Connect**. You can also tap **Choose server** to pick one the app found on your network.
+3. Sign in with your account on that server.
 
-### Dependencies
+Connecting from outside your home needs additional network setup on the server's side.
 
-- Android SDK
+The server's source code is in [Showcellar-server](https://github.com/aaron13100/Showcellar-server), and the web client's is in [Showcellar](https://github.com/aaron13100/Showcellar).
 
-### Build
+## Build it from this repository
 
-1. Clone or download this repository
+This repository has no ready-made app to download. To build one, you need JDK 21 and the Android SDK, platform 36. The app runs on Android 5.0 or later.
 
-   ```sh
-   git clone https://github.com/jellyfin/jellyfin-android.git
-   cd jellyfin-android
-   ```
+```sh
+git clone https://github.com/aaron13100/Showcellar-android.git
+cd Showcellar-android
+./gradlew assembleLibreDebug
+```
 
-2. Open the project in Android Studio and run it from there or build an APK directly through Gradle:
+The APK is written under `app/build/outputs/apk/libre/debug/`. To build and install it on a connected device or emulator, run `./gradlew installLibreDebug`. You can also open the project in Android Studio and run it from there.
 
-   ```sh
-   ./gradlew assembleDebug
-   ```
+There are two variants:
 
-### Deploy to device/emulator
+- **libre** has no Google Cast support.
+- **proprietary** adds Google Cast support, using Google's Cast libraries. Build it with `./gradlew assembleProprietaryDebug`.
 
-   ```sh
-   ./gradlew installDebug
-   ```
+Showcellar was called SlopTank until December 2026. Some internal names still use that name, and an app built from this branch still shows the name Jellyfin on the device.
 
-*You can also replace the "Debug" with "Release" to get an optimized release binary.*
+## Licence and credit
 
-## Release Flavors
+This source is distributed under the GNU General Public License, version 2. See [LICENSE.md](LICENSE.md). Showcellar for Android builds on the work of the Jellyfin project and its contributors, and their copyright and licence notices stay in the source.
 
-There are two flavors (variants) of the Jellyfin for Android app:
-
-- The **proprietary** version comes with Google Chromecast support
-- The **libre** version comes without Google Chromecast support
-
-The proprietary version is available on [Google Play](https://play.google.com/store/apps/details?id=org.jellyfin.mobile) and the [Amazon Appstore](https://www.amazon.com/gp/aw/d/B081RFTTQ9), while the libre version is available on [F-Droid](https://f-droid.org/en/packages/org.jellyfin.mobile/).
-Additionally, `beta` releases exist for both flavors, but only the proprietary version is published to a beta track on [Google Play](https://play.google.com/store/apps/details?id=org.jellyfin.mobile).
-If you'd like to test the beta outside of Google Play, you can simply download it from the [GitHub releases](https://github.com/jellyfin/jellyfin-android/releases/latest).
+The integrated player uses Jellyfin's [FFmpeg decoder for AndroidX Media](https://github.com/jellyfin/jellyfin-androidx-media), which has its own licences.
